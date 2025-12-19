@@ -74,6 +74,7 @@ static OlLrc *current_lrc = NULL;
 static OlLyrics *lyrics_proxy = NULL;
 static struct OlDisplayModule *display_module_osd = NULL;
 static struct OlDisplayModule *display_module_scroll = NULL;
+static struct OlDisplayModule *display_module_statusbar = NULL;
 static gboolean initialized = FALSE;
 static enum _PlayerLostAction {
   ACTION_NONE = 0,
@@ -89,6 +90,7 @@ static OlPlayerChooser *player_chooser = NULL;
     { \
       if (display_module_osd) func(display_module_osd, ##args); \
       if (display_module_scroll) func(display_module_scroll, ##args); \
+      if (display_module_statusbar) func(display_module_statusbar, ##args); \
     } while (0)
 
 static void _initialize (int argc, char **argv);
@@ -155,8 +157,9 @@ _display_mode_changed (OlConfigProxy *config,
                        gpointer userdata)
 {
   gboolean is_osd = strcmp(key, "General/display-mode-osd") == 0;
+  gboolean is_scroll = strcmp(key, "General/display-mode-scroll") == 0;
   struct OlDisplayModule **display_module = (is_osd ? &display_module_osd
-                                                    : &display_module_scroll);
+                                                    : (is_scroll ? &display_module_scroll : &display_module_statusbar) );
   gboolean display_enabled = ol_config_proxy_get_bool (config, key);
 
   if ((*display_module == NULL) != display_enabled)
@@ -164,7 +167,7 @@ _display_mode_changed (OlConfigProxy *config,
 
   if (display_enabled)
   {
-    *display_module = ol_display_module_new (is_osd ? "OSD" : "scroll", player);
+    *display_module = ol_display_module_new (is_osd ? "OSD" : (is_scroll?"scroll":"StatusBar"), player);
     ol_display_module_set_lrc (*display_module, current_lrc);
     _update_position ();
   }
@@ -844,10 +847,14 @@ _init_dbus_connection_done (void)
   OlConfigProxy *config = ol_config_proxy_get_instance ();
   _display_mode_changed (config, "General/display-mode-osd", NULL);
   _display_mode_changed (config, "General/display-mode-scroll", NULL);
+  _display_mode_changed (config, "General/display-mode-statusbar", NULL);
   g_signal_connect (config, "changed::General/display-mode-osd",
                     G_CALLBACK (_display_mode_changed),
                     NULL);
   g_signal_connect (config, "changed::General/display-mode-scroll",
+                    G_CALLBACK (_display_mode_changed),
+                    NULL);
+  g_signal_connect (config, "changed::General/display-mode-statusbar",
                     G_CALLBACK (_display_mode_changed),
                     NULL);
 

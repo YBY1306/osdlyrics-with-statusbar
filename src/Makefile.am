@@ -73,7 +73,8 @@ noinst_HEADERS = \
 	ol_utils_network.h \
 	ol_gussian_blur.h \
 	ol_player_chooser.h \
-	ol_utils.h
+	ol_utils.h \
+	ol_statusbar_module.h
 
 osdlyrics_SOURCES = \
 	ol_app_info.c \
@@ -122,7 +123,8 @@ osdlyrics_SOURCES = \
 	ol_stock.c \
 	ol_notify.c \
 	ol_player_chooser.c \
-	ol_gussian_blur.c
+	ol_gussian_blur.c \
+	ol_statusbar_module.c
 
 #osd_lyrics_CXXFLAGS = @GTK2_CFLAGS@
 
