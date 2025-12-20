@@ -1,3 +1,20 @@
+# OSD Lyrics Fork by YBY1306
+
+这是一个[OSD Lyrics](http://github.com/osdlyrics/osdlyrics)的Fork，增加了[GNOME下状态栏歌词的功能](https://github.com/YBY1306/StatusBarLyricForGNOME)，目前是半成品。
+
+我是新手程序员，这个Fork只是自己用的，不要太相信我的编程技术。
+
+作为半成品，我还没弄设置部分
+
+编辑`~/.config/osdlyrics/osdlyrics.conf`
+
+```ini
+[General]
+display-mode-statusbar = true
+```
+
+---
+
 # OSD Lyrics
 
 Show synced lyrics with your favorite media player on Linux.
