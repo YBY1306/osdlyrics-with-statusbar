@@ -2,9 +2,9 @@
 #include "ol_statusbar_module.h"
 #include "ol_debug.h"
 
-#define OL_STATUSBAR_MODULE_DBUS_BUSNAME "org.example.PanelText"
-#define OL_STATUSBAR_MODULE_DBUS_OBJECTPATH "/org/example/PanelText"
-#define OL_STATUSBAR_MODULE_DBUS_INTERFACE "org.example.PanelText"
+#define OL_STATUSBAR_MODULE_DBUS_BUSNAME "YBY1306.StatusbarLyrics"
+#define OL_STATUSBAR_MODULE_DBUS_OBJECTPATH "/YBY1306/StatusbarLyrics"
+#define OL_STATUSBAR_MODULE_DBUS_INTERFACE "YBY1306.StatusbarLyrics"
 
 struct OlLrc;
 
