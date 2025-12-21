@@ -1986,6 +1986,14 @@ SimplyZhao &lt;simplyzhao@gmail.com&gt;</property>
   <object class="GtkMenu" id="pop-menu">
     <property name="visible">True</property>
     <child>
+      <object class="GtkCheckMenuItem" id="menu-switch-statusbar">
+        <property name="visible">True</property>
+        <property name="label" translatable="yes">StatusBar _mode</property>
+        <property name="use_underline">True</property>
+        <signal name="activate" handler="ol_menu_toggle_statusbar"/>
+      </object>
+    </child>
+    <child>
       <object class="GtkCheckMenuItem" id="menu-switch-scroll">
         <property name="visible">True</property>
         <property name="label" translatable="yes">Scrolling _mode</property>
