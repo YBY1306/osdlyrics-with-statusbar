@@ -188,6 +188,7 @@ static struct _OptionWidgets
   GtkWidget *startup_player_cb;
   GtkWidget *display_mode_osd;
   GtkWidget *display_mode_scroll;
+  GtkWidget *display_mode_statusbar;
 } options;
 
 static struct ListExtraWidgets
@@ -223,6 +224,8 @@ static void save_check_button_option (struct CheckButtonOptions* opt);
 void ol_option_display_mode_osd_changed (GtkToggleButton *togglebutton,
                                          gpointer user_data);
 void ol_option_display_mode_scroll_changed (GtkToggleButton *togglebutton,
+                                            gpointer user_data);
+void ol_option_display_mode_statusbar_changed (GtkToggleButton *togglebutton,
                                             gpointer user_data);
 void ol_option_notify_music_changed (GtkToggleButton *togglebutton,
                                      gpointer user_data);
@@ -337,6 +340,15 @@ ol_option_display_mode_scroll_changed (GtkToggleButton *togglebutton,
 {
   ol_config_proxy_set_bool (ol_config_proxy_get_instance (),
                             "General/display-mode-scroll",
+                            gtk_toggle_button_get_active (togglebutton));
+}
+
+void
+ol_option_display_mode_statusbar_changed (GtkToggleButton *togglebutton,
+                                    gpointer user_data)
+{
+  ol_config_proxy_set_bool (ol_config_proxy_get_instance (),
+                            "General/display-mode-statusbar",
                             gtk_toggle_button_get_active (togglebutton));
 }
 
@@ -1375,12 +1387,17 @@ load_general ()
 
   _display_mode_changed (config, "General/display-mode-osd", NULL);
   _display_mode_changed (config, "General/display-mode-scroll", NULL);
+  _display_mode_changed (config, "General/display-mode-statusbar", NULL);
   g_signal_connect (config,
                     "changed::General/display-mode-osd",
                     G_CALLBACK (_display_mode_changed),
                     NULL);
   g_signal_connect (config,
                     "changed::General/display-mode-scroll",
+                    G_CALLBACK (_display_mode_changed),
+                    NULL);
+  g_signal_connect (config,
+                    "changed::General/display-mode-statusbar",
                     G_CALLBACK (_display_mode_changed),
                     NULL);
 }
@@ -1657,10 +1674,11 @@ _display_mode_changed (OlConfigProxy *config,
                        gpointer data)
 {
   gboolean is_osd = strcmp(key, "General/display-mode-osd") == 0;
+  gboolean is_scroll = strcmp(key, "General/display-mode-scroll") == 0;
   gboolean display_enabled = ol_config_proxy_get_bool (config, key);
   GtkToggleButton *display_button =
       GTK_TOGGLE_BUTTON (is_osd ? options.display_mode_osd
-                                : options.display_mode_scroll);
+                                : (is_scroll ? options.display_mode_scroll : options.display_mode_statusbar ) );
   gtk_toggle_button_set_active (display_button, display_enabled);
 }
 
@@ -1677,6 +1695,7 @@ ol_option_show ()
                       NULL);
     options.display_mode_osd = ol_gui_get_widget ("display-mode-osd");
     options.display_mode_scroll = ol_gui_get_widget ("display-mode-scroll");
+    options.display_mode_statusbar = ol_gui_get_widget ("display-mode-statusbar");
     options.close = ol_gui_get_widget ("option-close");
     options.font = ol_gui_get_widget ("osd-font");
     options.outline_width = ol_gui_get_widget ("outline-width");
