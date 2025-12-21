@@ -274,6 +274,11 @@ msgstr "桌面歌词(_D)"
 msgid "Sc_rolling"
 msgstr "滚动歌词(_R)"
 
+#: ../data/dialogs.glade.h:??
+msgid "Status_Bar"
+msgstr "状态栏歌词(_?)"
+#TODO
+
 #: ../data/dialogs.glade.h:17
 msgid "Auto la_unch player:"
 msgstr "自动启动播放器(_U):"
