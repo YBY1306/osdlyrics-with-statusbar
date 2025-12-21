@@ -56,6 +56,7 @@ static struct Menu
   GtkWidget *preference;
   GtkWidget *about;
   GtkWidget *quit;
+  GtkWidget *switch_statusbar;
 } menu = {0};
 
 void ol_menu_lock (GtkWidget *widget, gpointer data);
@@ -78,6 +79,9 @@ static void _display_mode_osd_changed_cb (OlConfigProxy *config,
                                           const gchar *key,
                                           gpointer data);
 static void _display_mode_scroll_changed_cb (OlConfigProxy *config,
+                                             const gchar *key,
+                                             gpointer data);
+static void _display_mode_statusbar_changed_cb (OlConfigProxy *config,
                                              const gchar *key,
                                              gpointer data);
 static void _visible_changed_cb (OlConfigProxy *config,
@@ -199,9 +203,19 @@ _display_mode_scroll_changed_cb (OlConfigProxy *config,
                                  const gchar *key,
                                  gpointer data)
 {
-  gboolean scroll_enabled = ol_config_proxy_get_bool (config, key);
-  gtk_check_menu_item_set_active (GTK_CHECK_MENU_ITEM (menu.switch_scroll),
-                                  scroll_enabled);
+    gboolean scroll_enabled = ol_config_proxy_get_bool (config, key);
+    gtk_check_menu_item_set_active (GTK_CHECK_MENU_ITEM (menu.switch_scroll),
+                                    scroll_enabled);
+}
+
+static void
+_display_mode_statusbar_changed_cb (OlConfigProxy *config,
+                                 const gchar *key,
+                                 gpointer data)
+{
+    gboolean scroll_enabled = ol_config_proxy_get_bool (config, key);
+    gtk_check_menu_item_set_active (GTK_CHECK_MENU_ITEM (menu.switch_statusbar),
+                                    scroll_enabled);
 }
 
 void
@@ -239,11 +253,27 @@ ol_menu_toggle_scroll (GtkWidget *widget, gpointer data)
 {
   OlConfigProxy *config = ol_config_proxy_get_instance ();
   ol_assert (config != NULL);
-  gboolean scroll_enabled = 
-      gtk_check_menu_item_get_active (GTK_CHECK_MENU_ITEM (widget));
+  gboolean scroll_enabled =
+          gtk_check_menu_item_get_active (GTK_CHECK_MENU_ITEM (widget));
   ol_config_proxy_set_bool (config,
                             "General/display-mode-scroll",
                             scroll_enabled);
+  printf("%s[%d]:%s %d\n",__FILE__,__LINE__,__FUNCTION__ ,scroll_enabled);
+
+}
+
+void
+ol_menu_toggle_statusbar (GtkWidget *widget, gpointer data)
+{
+  OlConfigProxy *config = ol_config_proxy_get_instance ();
+  ol_assert (config != NULL);
+  gboolean scroll_enabled =
+          gtk_check_menu_item_get_active (GTK_CHECK_MENU_ITEM (widget));
+  ol_config_proxy_set_bool (config,
+                            "General/display-mode-statusbar",
+                            scroll_enabled);
+  printf("%s[%d]:%s %d\n",__FILE__,__LINE__,__FUNCTION__ ,scroll_enabled);
+
 }
 
 void
@@ -312,6 +342,7 @@ ol_menu_init ()
   GtkAccelGroup *accel = ol_keybinding_get_accel_group ();
   OlConfigProxy *config = ol_config_proxy_get_instance ();
   popup_menu = ol_gui_get_widget ("pop-menu");
+  printf("%s[%d]:%s %p\n",__FILE__,__LINE__,__FUNCTION__ ,popup_menu);
   gtk_menu_set_accel_group (GTK_MENU (popup_menu), accel);
   menu.lock = ol_gui_get_widget ("menu-lock");
   if (menu.lock)
@@ -339,12 +370,15 @@ ol_menu_init ()
   }
 
   menu.switch_scroll = ol_gui_get_widget ("menu-switch-scroll");
-  
+
+  menu.switch_statusbar = ol_gui_get_widget ("menu-switch-statusbar");
+
   gtk_widget_show_all (popup_menu);
   _locked_changed_cb (config, "OSD/locked", NULL);
   _visible_changed_cb (config, "OSD/visible_when_stopped", NULL);
   _display_mode_osd_changed_cb (config, "General/display-mode-osd", NULL);
   _display_mode_scroll_changed_cb (config, "General/display-mode-scroll", NULL);
+  _display_mode_statusbar_changed_cb (config, "General/display-mode-statusbar", NULL);
   g_signal_connect (config,
                     "changed::OSD/locked",
                     G_CALLBACK (_locked_changed_cb),
@@ -361,6 +395,10 @@ ol_menu_init ()
                     "changed::General/display-mode-scroll",
                     G_CALLBACK (_display_mode_scroll_changed_cb),
                     NULL);
+  g_signal_connect (config,
+                      "changed::General/display-mode-statusbar",
+                      G_CALLBACK (_display_mode_statusbar_changed_cb),
+                      NULL);
 }
 
 static void
@@ -428,5 +466,6 @@ ol_menu_get_popup ()
     ol_menu_init ();
   }
   ol_menu_update_player_control ();
+  printf("%s[%d]:%s %p\n",__FILE__,__LINE__,__FUNCTION__ ,popup_menu);
   return popup_menu;
 }
