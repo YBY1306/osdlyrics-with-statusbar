@@ -858,7 +858,7 @@ _init_dbus_connection_done (void)
                     NULL);
   g_signal_connect (config, "changed::General/display-mode-statusbar",
                     G_CALLBACK (_display_mode_changed),
-                    NULL);//TODO ???
+                    NULL);
 
   if (ol_player_is_connected (player))
   {
