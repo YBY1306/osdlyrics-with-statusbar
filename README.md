@@ -4,9 +4,9 @@
 
 我是新手程序员，这个Fork只是自己用的，不要太相信我的编程技术。
 
-作为半成品，我还没弄设置部分
+可以在菜单中开启状态栏歌词模式
 
-编辑`~/.config/osdlyrics/osdlyrics.conf`
+也可以编辑`~/.config/osdlyrics/osdlyrics.conf`
 
 ```ini
 [General]
