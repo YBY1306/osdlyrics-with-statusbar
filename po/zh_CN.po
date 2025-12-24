@@ -529,11 +529,6 @@ msgstr "桌面歌词模式(M)"
 msgid "Scrolling _mode"
 msgstr "滚动歌词模式(_M)"
 
-#: ../data/dialogs.glade.h:??
-msgid "StatusBar _mode"
-msgstr "状态栏歌词模式(_?)"
-#TODO
-
 #: ../data/dialogs.glade.h:84
 msgid "If locked, you can't move OSD window by mouse"
 msgstr "锁定后将无法用鼠标移动桌面歌词"
@@ -549,6 +544,10 @@ msgstr "隐藏桌面歌词窗口"
 #: ../data/dialogs.glade.h:87
 msgid "_Hide"
 msgstr "隐藏(_H)"
+
+#: ../data/dialogs.glade:xx
+msgid "StatusBar _mode"
+msgstr "状态栏歌词模式"
 
 #: ../data/dialogs.glade.h:88
 msgid "_Search lyric..."
